@@ -16,6 +16,7 @@
 - [PlayerCmd](API/PlayerCmd.md)
 - [PowerCmd](API/PowerCmd.md)
 - [RelicModel](API/RelicModel.md)
+- [RunDebug](API/RunDebug.md) — ラン全体のデバッグUI、プレイヤー・レリック一覧取得
 - [RelicCmd](API/RelicCmd.md) — 取得・削除・置換・溶解、履歴・抽選バッグ・取得時フックの処理順（ユーザー提供ソースに基づく）
 - [PlayerChoiceContext](API/PlayerChoiceContext.md) — null と ThrowingPlayerChoiceContext の制限・関連フック
 
