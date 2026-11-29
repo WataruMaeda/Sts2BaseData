@@ -16,6 +16,7 @@
 - [PlayerCmd](API/PlayerCmd.md)
 - [PowerCmd](API/PowerCmd.md)
 - [RelicModel](API/RelicModel.md)
+- [PlayerChoiceContext](API/PlayerChoiceContext.md) — null と ThrowingPlayerChoiceContext の制限・関連フック
 
 ## Mechanics
 
@@ -30,6 +31,13 @@
 
 - [MayhemPower](Powers/MayhemPower.md)
 - [VoidFormPower](Powers/VoidFormPower.md)
+- [SleightOfFleshPower](Powers/SleightOfFleshPower.md) — デバフ付与時の追加ダメージとコンテキスト
+
+## 不具合調査記録（feature/InputGPT）
+
+- [TobiumeLingeringFlame の NullReferenceException（2026-11-29）](Investigations/TobiumeLingeringFlame-NullContext-2026-11-29.md) — AIDefect 学習中の火傷付与・追撃・null 文脈の解析、ソース識別情報、修正方針、未検証項目。
+
+上記の追加資料はユーザー提供の逆コンパイルした C# ファイルに基づく独自の要約です。提供元 DLL のバージョンが既存の `GameVersion.md` の対象と一致するかは未照合です。逆コンパイル済みソース全文は格納していません。
 
 ## 未確認の範囲
 
