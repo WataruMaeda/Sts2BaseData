@@ -68,6 +68,16 @@ choiceContext.PopModel(model);
 - `applier=Owner.Creature` と `cardSource=null`、対象選択、火傷1付与は変更しない。
 - `new ThrowingPlayerChoiceContext()` を `AfterEnergyReset` で渡す最小変更も null は回避できる。ただしプレイヤー選択が生じる場合に `NotImplementedException` を投げ、`OwnerId` と `GameActionType` も null のため、汎用修正としては実コンテキストを持つフックへ移す方が堅牢。
 
+## 修正実装（HinamoriMod）
+
+- 対象ブランチ: [fix/tobiume-lingering-flame-null-context](https://github.com/WataruMaeda/HinamoriMod/tree/fix/tobiume-lingering-flame-null-context)
+- 基点: `Ver.1.0.0`（本体の基準版は変更していない）
+- コミット: [`bc5df063a89b4a807d64c28ac4f026a215c77c8d`](https://github.com/WataruMaeda/HinamoriMod/commit/bc5df063a89b4a807d64c28ac4f026a215c77c8d)
+- 変更: `HinamoriModCode/Relics/TobiumeLingeringFlame.cs` のみ。
+- 実装: `AfterEnergyReset(Player)` を `BeforeHandDraw(Player, PlayerChoiceContext, ICombatState)` に変更し、`PowerCmd.Apply<BurnPower>` に受け取った `choiceContext` を渡す。指定戦闘との同一性チェックを追加。対象選択・RNG・付与量・付与者・cardSource は維持。
+- GitHub 確認: `Ver.1.0.0` 比で1コミット進み、差分ファイルはこの1つ。ソースの再取得と差分比較を実施。
+- **未検証:** `dotnet build`、ゲーム実行、AIDefect実行、マルチプレイ実行。元の例外が実機で消えたことは未確認。
+
 ## 通常ゲーム・ヘッドレス・マルチプレイ確認
 
 - **通常ゲーム:** フックの C# 上の伝播経路は確認。修正後のゲーム実動作・ビルドは未確認。
