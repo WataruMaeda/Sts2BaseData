@@ -40,6 +40,8 @@
 - [TobiumeLingeringFlame の NullReferenceException（2026-11-29）](Investigations/TobiumeLingeringFlame-NullContext-2026-11-29.md)
 - [薄汚れた本で一刀火葬が入手できない（2026-11-29）](Investigations/DustyTome-IttoKaso-2026-11-29.md) — DustyTomeの古代カード抽選条件、古びた牙との干渉、通常・追加レリックの修正、未検証項目。 — AIDefect 学習中の火傷付与・追撃・null 文脈の解析、ソース識別情報、修正方針、未検証項目。
 
+- [錯乱のランダムコスト・独自X効果（2026-12-02）](Investigations/Delirium-XCost-2026-12-02.md) — CardEnergyCost、Rng、ChemicalX、Hook.ModifyXValue の解析。
+
 上記の追加資料はユーザー提供の逆コンパイルした C# ファイルに基づく独自の要約です。提供元 DLL のバージョンが既存の `GameVersion.md` の対象と一致するかは未照合です。逆コンパイル済みソース全文は格納していません。
 
 ## 未確認の範囲
