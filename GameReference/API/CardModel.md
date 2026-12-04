@@ -44,3 +44,13 @@ protected override async Task OnPlay(PlayerChoiceContext context, CardPlay play)
 ```
 
 処理順と条件は [CardPlayFlow](../Mechanics/CardPlayFlow.md) を参照。
+
+## 戦闘中のカード単位無料化（2026-12-05追加）
+
+ユーザー提供 CardModel(10).cs の静的確認。DLLハッシュとの一致は未照合。
+- `public void SetToFreeThisCombat()`: EnergyCost.SetThisCombat(0) と SetStarCostThisCombat(0) を呼ぶ。固定EN・スターの戦闘中無料化に使用でき、専用パワーは不要。
+- `public void SetStarCostThisCombat(int cost)`: カード自身の一時スター補正リストに戦闘中補正を追加し、StarCostChanged を通知する。
+- `public int GetStarCostThisCombat()`: ターン終了・使用時に消えない最初のスター補正、なければ BaseStarCost を返す。
+- RemoveKeyword は可変カード自身のローカルキーワードを削除する。外部フックによる付与は別経路。
+- 複製時にはローカルEN補正とスター補正リストがコピーされる。既存の同名別カードには直接適用されない。
+- Xコスト、後続のグローバル補正との競合、実機・マルチプレイは別途確認。
