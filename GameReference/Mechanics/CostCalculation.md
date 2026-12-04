@@ -15,3 +15,12 @@
 ## 未確認
 
 複数 MOD が同じ late フックで競合するときの個別の組み合わせ。X コストに MOD 独自の無料化を追加する挙動。
+
+## 戦闘中のローカルコスト補正（2026-12-05追加）
+
+根拠: ユーザー提供 CardEnergyCost.cs、CardModel(10).cs の静的解析。DLLハッシュ未照合。
+- CardEnergyCost.SetThisCombat(int cost, bool reduceOnly = false): EndOfCombat 期限の絶対値ローカル補正を追加する。0指定かつCanonicalが負の場合は追加しない。AfterCardPlayedCleanup と EndOfTurnCleanup の除去対象外。
+- AddThisCombat(int amount, bool reduceOnly = false): 同期限の相対値補正を追加する。
+- 固定ENはローカル補正後にグローバル補正を適用するため、他の補正による変更はあり得る。CostsX は通常の補正を通らず、GetAmountToSpend は現在ENを返す。
+- 固定EN・スターをまとめて無料化する場合は CardModel.SetToFreeThisCombat() を優先する。基本値を書き換える SetCustomBaseCost は内部用途中心であり、この用途には不要。
+- 鎖条鎖縛: HinamoriMod の fix/incantation-abandonment-upgrade-cost で回収カードに SetToFreeThisCombat() を適用し、固定詠唱の既存無料化を維持。専用 ChainBindingFreePower を削除。修正コミット 1f3115a6b47bb9f740d2f87450b1018979f53315、5106a71b4db25312e8236f7088c2933c25dbd9ed。Xコスト、他補正との競合、ビルド・実機・マルチプレイ未検証。
