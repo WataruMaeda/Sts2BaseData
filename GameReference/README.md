@@ -7,6 +7,7 @@
 ## API
 
 - [AbstractModel](API/AbstractModel.md)
+- [CreatureCmd](API/CreatureCmd.md) — 最大HP増加・自傷ダメージ
 - [CardCmd](API/CardCmd.md)
 - [CardFactory](API/CardFactory.md)
 - [CardModel](API/CardModel.md)
