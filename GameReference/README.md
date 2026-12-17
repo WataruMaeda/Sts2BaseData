@@ -23,6 +23,8 @@
 
 ## Mechanics
 
+- [CharacterStartingStats](Mechanics/CharacterStartingStats.md) — 本体・MODキャラクターの初期最大HP一覧（公開資料・MOD実装・設計値を区別）
+
 - [CardGeneration](Mechanics/CardGeneration.md)
 - [CardPlayFlow](Mechanics/CardPlayFlow.md)
 - [CostCalculation](Mechanics/CostCalculation.md)
