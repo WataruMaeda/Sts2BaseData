@@ -53,3 +53,19 @@ public override async Task AfterPlayerTurnStart(PlayerChoiceContext context, Pla
 ```
 
 処理順と条件は [TurnLifecycle](../Mechanics/TurnLifecycle.md) を参照。
+
+## ブロック倍率フックのMOD実装例（2026-12-26）
+
+既存BleachModの `FullIncantationPower`（HinamoriModのコミット `99189dd5c6cbf222b5d138db3a181fef82d26129`、`BleachMod/Hinamori/Powers/FullIncantationPower.cs`）から、以下のoverrideシグネチャを確認した。本節は既存MOD実装を根拠とし、新規DLL静的解析・実機検証ではない。
+
+```csharp
+public override decimal ModifyBlockMultiplicative(
+    Creature target, decimal block, ValueProp props,
+    CardModel? cardSource, CardPlay? cardPlay);
+```
+
+- 日番谷の激昂では、所有者のブロック獲得に0倍を返す。氷生成・終了時の独自防御処理も明示的に禁止する。ターン終了時の別フックに先行して解除しないよう、所有者の終了フックで期限切れを記録し、次のサイド開始時に除去する。追加ターンでは新規予約側も期限切れを先に除去する。
+- 卍解の毎ターン生成は、既存の同期乱数 `RunState.Rng.CombatCardGeneration.NextItem`、`ICombatState.CreateCard`、`CardCmd.Upgrade`、`CardPileCmd.AddGeneratedCardToCombat` の経路を使用。Token6種を明示してCardFactoryの一般生成フィルタを通さない。
+- 完成した卍解では `AfterSideTurnEnd` から戦闘カード作成・手札追加・`CardCmd.AutoPlay` を順に呼ぶ。攻撃・ブロックの1.5倍は既存倍率フックを使用する。
+- 未確認: `ModifyBlockMultiplicative` が `ValueProp.Unpowered` の全獲得経路にも適用されるか、他の補正との厳密な順序、手札フラッシュ後の自動使用可否、追加ターン、マルチ同期、ビルドおよび実機。これらを確認するまでAPI挙動を断定しない。
+- MOD実装コミット: `aacbe67c375edc6f0195cf13a304cdd0c58f7975`（激昂）、`280e6649312c8a3765206abc1bd4f27947d598b1`（卍解）。
