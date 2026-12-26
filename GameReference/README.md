@@ -52,3 +52,4 @@
 他の Steam ビルドの差分、すべての API と例外経路、マルチプレイでの実動作、他 MOD との競合。個別の未確認事項は各処理ページに記載しています。
 
 - [悪夢の予約と狩猟のリーサル報酬](Mechanics/NightmareAndTheHunt.md)
+- [ペットの召喚と攻撃の肩代わり](Mechanics/PetDamageRedirection.md)
