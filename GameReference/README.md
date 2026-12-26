@@ -53,3 +53,4 @@
 
 - [悪夢の予約と狩猟のリーサル報酬](Mechanics/NightmareAndTheHunt.md)
 - [ペットの召喚と攻撃の肩代わり](Mechanics/PetDamageRedirection.md)
+- [スタンと被ダメージ補正、生成・コスト・オーブ表示の補足](Mechanics/StunAndDamageHooks.md)

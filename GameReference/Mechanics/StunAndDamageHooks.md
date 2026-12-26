@@ -1,0 +1,19 @@
+﻿# スタンと被ダメージ補正の調査
+
+2026-12-26、Base/src/Core と現行 sts2.dll（SHA-256 395DC11003EA6ABED934D9CE13CEC62C151715B30399A0D7805978A4E3BDBBF0）を参照。HinamoriMod 6fd0c00、8d3885e で使用。ビルドと確率・軽減計算の確認まで。実機、他MODとの共存、同期は未確認。
+
+## 現行DLLのメタデータとILで確認
+
+- Hook.ModifyDamage の引数名は runState, combatState, target, dealer, damage, props, cardSource, cardPlay, modifyDamageHookType, previewMode, modifiers。現行 CreatureCmd.Damage の状態機械では ModifyDamage → AfterModifyingDamageAmount → GetDamageResults の順。Base の本体内に直接ブロック計算を含む版と差がある。古いIL位置に依存しないこと。
+- ModifyDamageHookType は Additive 2、Multiplicative 4、Cap 8、All 14。ValueProp は Unblockable 2、Unpowered 4、Move 8。現行版には IsAoe 64 もある。
+- Creature.StunInternal は復帰先省略時に行動履歴を参照し、FollowUpStateId と MustPerformOnceBeforeTransitioning を設定して SetMoveImmediate を呼ぶ。SetMoveImmediate は CanTransitionAway を確認する。
+- CardModel.SetToFreeThisTurn は SetStarCostThisTurn も呼ぶ。ENとスターを別々に再設定する必要はない。
+
+## Base のソースで確認した用途と注意
+
+- Commands/CreatureCmd.Stun は予定行動を無行動に置換する。Models/MonsterModel.SetMoveImmediate は遷移不可の行動を通常上書きしない。MonsterMoves/MonsterMoveStateMachine の復帰先IDは States に存在する必要がある。パッシブ全般を停止するAPIではない。
+- Hooks/Hook と MonsterMoves/Intents/AttackIntent を参照。予告も CardPreviewMode.None でダメージ計算するため、None だけで実ヒットと判断できない。実ダメージの補正元に含まれたモデルは AfterModifyingDamageAmount で通知される。回数消費はこの通知で行い、補正計算は副作用なしにする。
+- Models/Cards/Bloodletting と Hemokinesis の自傷は Move、Unpowered、Unblockable の組み合わせ。Models/Powers/PoisonPower は Move なし。HP喪失すべてを自傷とみなさない。
+- Factories/CardFactory の一般生成フィルターには Token が明示除外されない経路がある。生成専用カードは CanBeGeneratedInCombat で除外し、専用経路は戦闘状態の CreateCard で生成できる。
+- Commands/CardCmd.AutoPlay は OnPlayWrapper に isAutoPlay=true を渡す。Models/CardModel は連続使用の各回に PlayIndex を設定し、Entities/Cards/CardPlay.IsFirstInSeries はインデックス0を判定する。
+- Nodes/Combat/NCreature は NOrbManager をローカル判定付きで生成し、Visuals.OrbPosition に合わせて配置。Nodes/Orbs/NOrbManager は _Ready と _ExitTree で CombatStateChanged の購読を管理。独立リソースを表示する場合、本体スロット自体の変更は不要。
