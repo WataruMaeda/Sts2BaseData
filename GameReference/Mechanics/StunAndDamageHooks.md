@@ -17,3 +17,12 @@
 - Factories/CardFactory の一般生成フィルターには Token が明示除外されない経路がある。生成専用カードは CanBeGeneratedInCombat で除外し、専用経路は戦闘状態の CreateCard で生成できる。
 - Commands/CardCmd.AutoPlay は OnPlayWrapper に isAutoPlay=true を渡す。Models/CardModel は連続使用の各回に PlayIndex を設定し、Entities/Cards/CardPlay.IsFirstInSeries はインデックス0を判定する。
 - Nodes/Combat/NCreature は NOrbManager をローカル判定付きで生成し、Visuals.OrbPosition に合わせて配置。Nodes/Orbs/NOrbManager は _Ready と _ExitTree で CombatStateChanged の購読を管理。独立リソースを表示する場合、本体スロット自体の変更は不要。
+
+## 2026-12-27 手動無料化と頭上UI
+
+HinamoriMod 8667a93。前節と同じDLLのメタデータで CardModel.SpendResources、NCreature._Ready を確認。ILで CardEnergyCost.GetAmountToSpend から GetWithModifiers、NCreature._Ready から SetOrbManagerPosition への呼び出しを確認。
+
+- Base/src/Core/Entities/Cards/CardEnergyCost.cs の固定ENはローカル・グローバル補正込みで0下限。Xコストは残りENを返すため区別する。GameActions/PlayCardAction.cs の EnergySpent は支払い結果。スター代替払いと無料化を区別する場合は SpendResources 直前の必要ENで判定する。
+- Nodes/Combat/NCreature の子に独立UIを置く場合、Visuals.Bounds の上辺中央を親のローカル座標に変換できる。Nodes/Orbs/NOrbManager の %Orbs 配下の NOrb は移動するため、現在の表示位置から重なりを判定する。通常スロットの変更は不要。
+- Base の PoisonPower は Unblockable と Unpowered を併用し、予告にも Hook.ModifyDamage を使う。毒・火傷を含める場合は Unblockable を一律除外しない。HPの直接設定には適用されない。
+- 代替ノードでUI8件、代替モデルで軽減パッチ5件確認。実際の戦闘、無料化の支払い、同期は未確認。
