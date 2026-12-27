@@ -9,3 +9,10 @@
 - DarkShacklesPower は TemporaryStrengthPower の負方向の派生。正の減少量を付与し、対象が参加する AfterSideTurnEnd で戻す。TEMPORARY_STRENGTH_DOWN は説明用キー。
 
 報酬出現、既存混乱との併用、同時死亡、マルチ同期は実機未確認。
+
+## 2026-12-27 霊圧の乱れによる一時混乱のEN補正
+
+- 不具合: 霊圧の乱れで付与した ConfusedPower を終了時に解除しても、ドロー時の SetThisCombat による EndOfCombat 期限の補正が残り、次ターン以降もENが変更されていた。
+- 根拠: 上記の ConfusedPower.AfterCardDrawn の既存解析と、Investigations/Delirium-XCost-2026-12-02.md の CardEnergyCost.SetThisTurnOrUntilPlayed(int cost, bool reduceOnly = false)・EndOfTurnCleanup・AfterCardPlayedCleanup の解析。今回は新規DLL解析なし。
+- 修正: HinamoriMod `cd29c62b375b30c72b518f98cfed3f90af3328c6`（feature/v1.1.0-next-development）。日番谷専用パッチで DisturbancePower が付与した ConfusedPower の AfterCardDrawn の対象カードだけを AsyncLocal で識別し、SetThisCombat を SetThisTurnOrUntilPlayed に置換する。本体の抽選、付与解除、他の混乱・EN補正は変更しない。
+- 未検証: 現行DLLで対象メソッドの再照合、全パイル・保留の終了時清掃、同ターン再ドロー、他の混乱・EN補正との共存、マルチ同期、ビルド・実機。
