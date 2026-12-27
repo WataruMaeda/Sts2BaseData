@@ -15,3 +15,10 @@ Models/Powers/DieForYouPower.ModifyUnblockedDamageTarget は対象がペット�
 ## 初回ターン
 
 Combat/CombatManager は BeforeCombatStart の後に初回 StartTurn を実行する。Models/Relics/PhylacteryUnbound は BeforeCombatStart と AfterSideTurnStart の両方で召喚する。後者は participants に所有者がいる場合だけ発動し、初回除外はない。初回に両方の値を加算する設計となる。
+
+## 2026-12-27 複数ペットの表示配置
+
+- 実機画像: ビャードが同伴すると、氷の人形とプレイヤーの絵・HPバーが再び重なった。既存MODは NCreatureVisuals.Ready の遅延処理で NCreature のX座標に200を一度加算していた。追加ペットによる本体のレイアウト更新を追跡しないことが問題候補。正確な本体レイアウトの呼び出し順は未解析。
+- APIの補足確認: Alchyr/BaseLib-StS2 のソース `549bda652283239814fa4c5497bd33a8f5595fdf` の Patches/Features/CustomTargetType.cs、Patches/Fixes/AnyPlayerCardTargetingPatches.cs で `Creature.PetOwner`（Player）、`NCombatRoom.Instance.CreatureNodes`、`NCreature.Entity` を利用していることを確認。ゲームDLLとの再照合は未実施。NCreature.Visuals.Bounds は既存の氷スロット表示でも利用している。
+- HinamoriMod `cc572ec0fb0cec180a89650357092ce3f4a5bdd0`（feature/v1.1.0-next-development）では所有者と他の生存表示ノードのBoundsをビューポート座標で比較し、右側優先で空き区間を探す日番谷専用の表示処理に変更。人形全体のみ差分移動し、左右どちらも空きがない場合は無理に移動しない。オスティ本体の配置処理の流用・同一性は未確認。
+- 区間探索のPython相当テスト5シナリオとランダム2,000件成功。C#ビルド、実機、現行DLL、複数ペット・マルチ・解像度・アニメーションとの共存は未確認。
