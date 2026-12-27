@@ -26,3 +26,10 @@ HinamoriMod 8667a93。前節と同じDLLのメタデータで CardModel.SpendRes
 - Nodes/Combat/NCreature の子に独立UIを置く場合、Visuals.Bounds の上辺中央を親のローカル座標に変換できる。Nodes/Orbs/NOrbManager の %Orbs 配下の NOrb は移動するため、現在の表示位置から重なりを判定する。通常スロットの変更は不要。
 - Base の PoisonPower は Unblockable と Unpowered を併用し、予告にも Hook.ModifyDamage を使う。毒・火傷を含める場合は Unblockable を一律除外しない。HPの直接設定には適用されない。
 - 代替ノードでUI8件、代替モデルで軽減パッチ5件確認。実際の戦闘、無料化の支払い、同期は未確認。
+
+## 2026-12-27 戦闘外の独自頭上UI
+
+- 実機画像: エンディングの会話画面でも氷スロットが描画された。MODの NCreature._Ready パッチはプレイヤー表示ノードに広く IceSlots を追加しており、PlayerCombatState の存在だけでは戦闘中と区別できない。
+- 対象ブランチの DebugResourceHelper、CardDebugHelper で CombatManager.Instance.IsInProgress、IceCmd で IsOverOrEnding の利用を確認。NCombatRoom.Instance.CreatureNodes は既存 IceDollLayout および PetDamageRedirection.md 記載の BaseLib ソースで確認済み。今回は現行DLLの再解析なし。
+- HinamoriMod `26e5cbbd0aa7109d3955be736519f7d44b297457` では追加直後は非表示とし、戦闘進行中かつ終了処理中ではなく、現在の戦闘部屋に属するプレイヤーノードであることを毎フレーム確認する。既存の表示内容・オーブ処理は変更しない。
+- 実機でのエンディング、会話、戦闘終了から報酬画面、次戦開始、マルチ・再接続、ビルドは未確認。
