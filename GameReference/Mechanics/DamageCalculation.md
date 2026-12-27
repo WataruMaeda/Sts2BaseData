@@ -25,3 +25,9 @@ public override decimal ModifyDamageMultiplicative(
 ## 未確認
 
 すべての対象振り分け、Osty 関連の例外経路、攻撃プレビューの全分岐。
+
+## 完全ブロックの演出（2026-12-27）
+
+ローカル Base/src/Core/Commands/CreatureCmd.cs では WasFullyBlocked の結果は Hit をスキップし、戦闘中は AfterDamageReceived 等の処理後に NBlockSparkVfx.Create(receiver) を呼ぶ。単なるブロック獲得とは別経路。Base/src/Core/Nodes/Vfx/NBlockSparkVfx.cs では対象ノードがない場合や操作対象外の場合に null を返す。
+
+現行 sts2.dll（SHA-256 395DC11003EA6ABED934D9CE13CEC62C151715B30399A0D7805978A4E3BDBBF0）のメタデータと IL で Create(Creature) の戻り値型 NBlockSparkVfx と Damage の状態機械からの呼び出しを確認。雛森 MOD bc11996 で生成成功時に対象ノードへ Block を送信。ビルド成功、実機での連撃・マルチプレイは未検証。
