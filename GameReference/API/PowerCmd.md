@@ -34,3 +34,6 @@ await PowerCmd.Apply<WeakPower>(choiceContext, target, 2m, Owner.Creature, this)
 ```
 
 処理順と条件は [PowerApplication](../Mechanics/PowerApplication.md) を参照。
+
+## 形態表示とパワー変更通知（2026-12-29）
+ローカル Base/src/Core/Entities/Creatures/Creature.cs（SHA-256 4B93E82D628148A76321FDC4817444888C006237CCFA5F1711E5C7D0EE1611AC）で確認。Creature.PowerApplied と PowerRemoved（ともに Action<PowerModel>）はそれぞれ一覧への追加後、一覧からの削除後に通知する。複数のパワーで一つの形態を表現するときは通知ごとに全対象の有無を再判定する。Commands/CreatureCmd.cs の死亡処理では InvokeDiedEvent が StartDeathAnim に先行する。HinamoriMod 158d736 で個体ごとに購読し、表示の退出時に解除。ビルドとシーン単体の遷移を確認。現行DLLのIL再照合、実機での通知連動・マルチは未確認。
