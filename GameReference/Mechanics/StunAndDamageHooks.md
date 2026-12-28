@@ -33,3 +33,9 @@ HinamoriMod 8667a93。前節と同じDLLのメタデータで CardModel.SpendRes
 - 対象ブランチの DebugResourceHelper、CardDebugHelper で CombatManager.Instance.IsInProgress、IceCmd で IsOverOrEnding の利用を確認。NCombatRoom.Instance.CreatureNodes は既存 IceDollLayout および PetDamageRedirection.md 記載の BaseLib ソースで確認済み。今回は現行DLLの再解析なし。
 - HinamoriMod `26e5cbbd0aa7109d3955be736519f7d44b297457` では追加直後は非表示とし、戦闘進行中かつ終了処理中ではなく、現在の戦闘部屋に属するプレイヤーノードであることを毎フレーム確認する。既存の表示内容・オーブ処理は変更しない。
 - 実機でのエンディング、会話、戦闘終了から報酬画面、次戦開始、マルチ・再接続、ビルドは未確認。
+
+## 2026-12-28 仲裁と敵の攻撃予告
+
+- HinamoriMod の ae8859bccc91e2b572b27e5558d722ba86a85f1d では、HitsugayaIncomingDamagePatch の AttackIntent 判定は冬の花火のスタック数にだけ反映されていた。仲裁の残り回数を消費しない予告計算では、複数の敵がそれぞれ最初の一撃として半減表示される。
+- 修正 36903c12dc822e13bc16467e7135c5ecb0bad627 では既存の呼び出し元判定を IncomingDamage.Reduce の前に移動。攻撃予告では補正結果と補正元リストを変更しない。実ヒットでは仲裁、冬の花火、ブロックの順序を維持し、仲裁の回数消費は従来の AfterModifyingDamageAmount に任せる。
+- 既存の解析資料とコードを照合し、分岐と計算式の再現モデルを確認。DLLの再解析、ビルド、実機での呼び出しスタックと予告表示は未確認。
