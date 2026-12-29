@@ -58,3 +58,6 @@
 
 ## 日番谷の火種表示（MOD側の静的確認）
 HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森のみを対象にする。EmberState.GetAmount は戦闘と Player 別に残量を返す。修正 [9487bd4](https://github.com/WataruMaeda/HinamoriMod/commit/9487bd4f20b6eb9f7f6d663611358b3e661ce5fa) でローカル日番谷専用の表示を追加し、残量が正の間だけ NEmberCounter を表示。DLL再解析・ビルド・実機での再獲得やマルチ表示は未確認。
+
+## ドロー後の手札選択（MOD側の静的確認）
+[違和感](https://github.com/WataruMaeda/HinamoriMod/commit/1f0283c88ddfee263fc1db60ab6f2fe7abb9098f) は咄嗟の一撃（9487bd4 の ReflexiveStrikeToshiro）と同じく CardPileCmd.Draw 完了後に所有者の手札を確認し、自身を除く候補があれば FromHandForDiscard で1枚選び CardCmd.Discard に渡す。ドロー禁止時も手札に候補があれば選択する。DLL再解析、ビルド、実機同期は未確認。
