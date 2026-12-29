@@ -61,3 +61,6 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 
 ## ドロー後の手札選択（MOD側の静的確認）
 [違和感](https://github.com/WataruMaeda/HinamoriMod/commit/1f0283c88ddfee263fc1db60ab6f2fe7abb9098f) は咄嗟の一撃（9487bd4 の ReflexiveStrikeToshiro）と同じく CardPileCmd.Draw 完了後に所有者の手札を確認し、自身を除く候補があれば FromHandForDiscard で1枚選び CardCmd.Discard に渡す。ドロー禁止時も手札に候補があれば選択する。DLL再解析、ビルド、実機同期は未確認。
+
+## 捨て身の策（MOD側の静的確認）
+[8c73dee](https://github.com/WataruMaeda/HinamoriMod/commit/8c73deef6062e31e3eecf3a9b492c6b4e31d07e9) は 1f0283c の Despair.cs と IceDollCmd.cs を参照。使用時の手札から自身を除いて対象を固定し、手札に残る対象を CardCmd.Exhaust で廃棄。各処理直後に廃棄札にある対象のみ数え、正の枚数×4（強化6）を一括召喚に使用。廃棄時の追加ドローは対象外。廃棄直後に別の山へ移る場合、マルチ同期、ビルド、実機は未検証。
