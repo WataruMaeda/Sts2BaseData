@@ -70,3 +70,6 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 
 ## 氷輪丸の共鳴・咆哮（MOD側の静的確認）
 [0c29ab9](https://github.com/WataruMaeda/HinamoriMod/commit/0c29ab98d4dc1d2c137896dae7e539059ebc4ac6)。705eb9f の IceCmd・EmberCmd と [カード使用順](Mechanics/CardPlayFlow.md) を参照。AfterCardPlayed は OnPlay の後なので共鳴は今回の増加分を除く。咆哮は超過・卍解即時解放の個数×スタック数だけ CombatTargets で抽選。共鳴の初回・重複と解放回数を計算例で照合。DLL再解析、ビルド、実機同期・自動使用は未確認。
+
+## 日番谷の追加アタック（静的確認）
+[050c335](https://github.com/WataruMaeda/HinamoriMod/commit/050c335a5a40a5f34d95d0b14d6dbe9f1cfb1305)。57dcc78 の斬魄刀の解放・群鳥氷柱を参照。氷竜乱舞は ResolveEnergyXValue で回数を決め、毎回 CombatTargets で抽選し攻撃後に IceCmd.Generate を呼ぶ。氷の弾丸は真空の氷刃と同じく初回手動使用時のみ Spend を呼ぶ。氷の飛礫は氷結のみ強化。DLL再解析、ビルド、マルチ同期・咆哮との連動は実機未確認。
