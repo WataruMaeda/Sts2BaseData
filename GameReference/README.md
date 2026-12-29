@@ -64,3 +64,6 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 
 ## 捨て身の策（MOD側の静的確認）
 [8c73dee](https://github.com/WataruMaeda/HinamoriMod/commit/8c73deef6062e31e3eecf3a9b492c6b4e31d07e9) は 1f0283c の Despair.cs と IceDollCmd.cs を参照。使用時の手札から自身を除いて対象を固定し、手札に残る対象を CardCmd.Exhaust で廃棄。各処理直後に廃棄札にある対象のみ数え、正の枚数×4（強化6）を一括召喚に使用。廃棄時の追加ドローは対象外。廃棄直後に別の山へ移る場合、マルチ同期、ビルド、実機は未検証。
+
+## 日番谷の防御スキル（MOD側の静的確認）
+[ac666ba](https://github.com/WataruMaeda/HinamoriMod/commit/ac666ba93ce1da7ba5d4495dd96f9d61a6d909f9) は 8c73dee の IceShieldToshiro、IceCmd、UneaseToshiro を参照。戦況把握は GainBlock 後に Draw 2枚。見切りは0ENで防御のみ。氷の鎧は Block.BaseValue＋IceCmd.Count(Owner)×2 を ValueProp.Move の BlockVar にまとめ、GainBlock を1回だけ呼ぶ。表示は基礎値と追加条件。main の API/CreatureCmd.md は取得不可、feature/InputGPT の資料と既存MODの呼び出しを参照。DLL再解析・ビルド・実機補正は未確認。
