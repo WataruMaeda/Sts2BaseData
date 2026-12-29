@@ -67,3 +67,6 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 
 ## 日番谷の防御スキル（MOD側の静的確認）
 [ac666ba](https://github.com/WataruMaeda/HinamoriMod/commit/ac666ba93ce1da7ba5d4495dd96f9d61a6d909f9) は 8c73dee の IceShieldToshiro、IceCmd、UneaseToshiro を参照。戦況把握は GainBlock 後に Draw 2枚。見切りは0ENで防御のみ。氷の鎧は Block.BaseValue＋IceCmd.Count(Owner)×2 を ValueProp.Move の BlockVar にまとめ、GainBlock を1回だけ呼ぶ。表示は基礎値と追加条件。main の API/CreatureCmd.md は取得不可、feature/InputGPT の資料と既存MODの呼び出しを参照。DLL再解析・ビルド・実機補正は未確認。
+
+## 氷輪丸の共鳴・咆哮（MOD側の静的確認）
+[0c29ab9](https://github.com/WataruMaeda/HinamoriMod/commit/0c29ab98d4dc1d2c137896dae7e539059ebc4ac6)。705eb9f の IceCmd・EmberCmd と [カード使用順](Mechanics/CardPlayFlow.md) を参照。AfterCardPlayed は OnPlay の後なので共鳴は今回の増加分を除く。咆哮は超過・卍解即時解放の個数×スタック数だけ CombatTargets で抽選。共鳴の初回・重複と解放回数を計算例で照合。DLL再解析、ビルド、実機同期・自動使用は未確認。
