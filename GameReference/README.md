@@ -73,3 +73,6 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 
 ## 日番谷の追加アタック（静的確認）
 [050c335](https://github.com/WataruMaeda/HinamoriMod/commit/050c335a5a40a5f34d95d0b14d6dbe9f1cfb1305)。57dcc78 の斬魄刀の解放・群鳥氷柱を参照。氷竜乱舞は ResolveEnergyXValue で回数を決め、毎回 CombatTargets で抽選し攻撃後に IceCmd.Generate を呼ぶ。氷の弾丸は真空の氷刃と同じく初回手動使用時のみ Spend を呼ぶ。氷の飛礫は氷結のみ強化。DLL再解析、ビルド、マルチ同期・咆哮との連動は実機未確認。
+
+## 捨て身の一撃（MOD側の静的確認）
+[e491603](https://github.com/WataruMaeda/HinamoriMod/commit/e491603dd2a1f7772423aaa5f6f061c699c88834)。7d3ad57 の UncontrollableAngerToshiro と同じ Move・Unpowered・Unblockable で自傷を先に解決。HitsugayaIncomingDamagePatch の冬の花火、WrathPower の UnblockedDamage 判定を参照。自傷後に生存・戦闘継続・対象を確認して攻撃する。DLL再解析、ビルド、実機での軽減・筋力反映・自動使用は未確認。
