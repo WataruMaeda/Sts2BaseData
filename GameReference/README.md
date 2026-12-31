@@ -80,3 +80,5 @@ HinamoriMod 0de4a894 の EmberCounterPatch は NCombatUi.Activate 後に雛森�
 ## 捨て身の一撃（MOD側の静的確認）
 [e491603](https://github.com/WataruMaeda/HinamoriMod/commit/e491603dd2a1f7772423aaa5f6f061c699c88834)。7d3ad57 の UncontrollableAngerToshiro と同じ Move・Unpowered・Unblockable で自傷を先に解決。HitsugayaIncomingDamagePatch の冬の花火、WrathPower の UnblockedDamage 判定を参照。自傷後に生存・戦闘継続・対象を確認して攻撃する。DLL再解析、ビルド、実機での軽減・筋力反映・自動使用は未確認。
 >>>>>>> 710d7ce398ff310ebc87ea0fe114d0817e83aeb1
+
+- [ナイフの生成・再使用・ターン内判定](Mechanics/ShivGenerationAndTrap.md)
