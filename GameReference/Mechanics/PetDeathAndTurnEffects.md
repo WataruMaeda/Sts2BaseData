@@ -16,3 +16,6 @@
 - 根拠: 上記の ConfusedPower.AfterCardDrawn の既存解析と、Investigations/Delirium-XCost-2026-12-02.md の CardEnergyCost.SetThisTurnOrUntilPlayed(int cost, bool reduceOnly = false)・EndOfTurnCleanup・AfterCardPlayedCleanup の解析。今回は新規DLL解析なし。
 - 修正: HinamoriMod `cd29c62b375b30c72b518f98cfed3f90af3328c6`（feature/v1.1.0-next-development）。日番谷専用パッチで DisturbancePower が付与した ConfusedPower の AfterCardDrawn の対象カードだけを AsyncLocal で識別し、SetThisCombat を SetThisTurnOrUntilPlayed に置換する。本体の抽選、付与解除、他の混乱・EN補正は変更しない。
 - 未検証: 現行DLLで対象メソッドの再照合、全パイル・保留の終了時清掃、同ターン再ドロー、他の混乱・EN補正との共存、マルチ同期、ビルド・実機。
+
+## 氷の還元（静的確認）
+[1a2fb8b](https://github.com/WataruMaeda/HinamoriMod/commit/1a2fb8b899402f8f5127b8343bc6ece851e5e40f)。提供資料 CreatureCmd(2).cs と e491603 の DoublePrecautionPower を参照。Kill(Creature, CardModel, bool) の force は死亡阻止判定を通さず、死亡確定時の AfterDeath は呼ばれる。二重の備えで同一個体が復活し得るので Kill 前に現在HPの半分を切り捨てて保存し、復帰後に所有者へ Heal する。現行DLLとの一致、ビルド、実機での復活・同期は未確認。
