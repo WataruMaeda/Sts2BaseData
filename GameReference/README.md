@@ -55,3 +55,5 @@
 - [ペットの召喚と攻撃の肩代わり](Mechanics/PetDamageRedirection.md)
 - [スタンと被ダメージ補正、生成・コスト・オーブ表示の補足](Mechanics/StunAndDamageHooks.md)
 - [致死ダメージ通知・ペット死亡と次ターン効果](Mechanics/PetDeathAndTurnEffects.md)
+
+- [休憩所の回復後に追加報酬を出す](Mechanics/RestSiteHealRewards.md)
